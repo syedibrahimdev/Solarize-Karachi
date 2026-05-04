@@ -216,18 +216,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# --- Custom Project Specific Ignores ---
-
-# Ignore the datasets
-data/raw/
-data/processed/
-regionwise dataset.csv
-
-# Ignore saved models
-models/*.pkl
-models/*.joblib
-
-# Ignore generated high-res figures/maps (optional, but good practice if they change often)
-reports/figures/*.png
-reports/figures/*.html
