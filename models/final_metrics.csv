@@ -1,0 +1,2 @@
+model,val_RMSE,val_R2,test_RMSE,test_MAE,test_R2,features_used
+XGBoost,1.6971,0.8498,1.5601,1.0308,0.856,23
