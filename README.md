@@ -18,46 +18,88 @@ Karachi receives abundant solar radiation year-round, but solar panel output dep
 ## 🗂️ Project Structure
 Solarize-Karachi/
 
+Solarize-Karachi/
+
 ├── data/
+
 │   ├── raw/                          # Original dataset (not tracked)
+
 │   └── processed/                    # Cleaned splits + feature matrices
+
 │       ├── train_cleaned.csv
+
 │       ├── val_cleaned.csv
+
 │       ├── test_cleaned.csv
+
 │       ├── X_train.csv / y_train.csv
+
 │       ├── X_val.csv / y_val.csv
+
 │       └── X_test.csv / y_test.csv
+
 │
+
 ├── notebooks/
+
 │   ├── 01_data_preprocessing_and_split.ipynb
+
 │   ├── 02_exploratory_data_analysis.ipynb
+
 │   ├── 03_feature_engineering_and_scaling.ipynb
+
 │   ├── 04_model_training_and_evaluation.ipynb
+
 │   ├── 05_final_insights_and_visualizations.ipynb
+
 │   └── 06_soiling_and_cleaning_schedule.ipynb
+
 │
+
 ├── src/
+
 │   ├── init.py
+
 │   ├── preprocessing.py              # Temporal split, null handling
+
 │   ├── features.py                   # Feature engineering, encoding, soiling pipeline
+
 │   └── model_utils.py                # Training, evaluation helpers
+
 │
+
 ├── models/
+
 │   ├── final_model.pkl               # Best model (selected via comparison)
+
 │   ├── final_metrics.csv             # Performance summary
+
 │   ├── scaler.pkl
+
 │   ├── town_map.pkl
+
 │   └── town_month_median.pkl
+
 │
+
 ├── reports/
+
 │   ├── figures/                      # All generated charts
+
 │   ├── town_solar_ranking.csv
+
 │   ├── seasonal_summary.csv
+
 │   ├── cleaning_schedule_recommendation.csv
+
 │   └── soiling_monthly_calendar.csv
+
 │
+
 ├── app.py                            # Streamlit dashboard
+
 ├── requirements.txt
+
 └── README.md
 
 ---
