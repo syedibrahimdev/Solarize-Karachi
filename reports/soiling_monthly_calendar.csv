@@ -1,0 +1,13 @@
+month,avg_soiling_risk_score,cleaning_flagged_days
+Jan,0.86,494
+Feb,0.94,541
+Mar,0.93,590
+Apr,1.22,1230
+May,1.91,2564
+Jun,1.57,1606
+Jul,1.68,1149
+Aug,1.53,429
+Sep,1.42,736
+Oct,1.25,1178
+Nov,1.1,769
+Dec,0.99,473
