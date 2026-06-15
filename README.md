@@ -18,13 +18,11 @@ Karachi receives abundant solar radiation year-round, but solar panel output dep
 ## 🗂️ Project Structure
 Solarize-Karachi/
 
-Solarize-Karachi/
-
 ├── data/
 
-│   ├── raw/                          # Original dataset (not tracked)
+│   ├── raw/
 
-│   └── processed/                    # Cleaned splits + feature matrices
+│   └── processed/
 
 │       ├── train_cleaned.csv
 
@@ -32,11 +30,17 @@ Solarize-Karachi/
 
 │       ├── test_cleaned.csv
 
-│       ├── X_train.csv / y_train.csv
+│       ├── X_train.csv
 
-│       ├── X_val.csv / y_val.csv
+│       ├── X_val.csv
 
-│       └── X_test.csv / y_test.csv
+│       ├── X_test.csv
+
+│       ├── y_train.csv
+
+│       ├── y_val.csv
+
+│       └── y_test.csv
 
 │
 
@@ -60,19 +64,19 @@ Solarize-Karachi/
 
 │   ├── init.py
 
-│   ├── preprocessing.py              # Temporal split, null handling
+│   ├── preprocessing.py
 
-│   ├── features.py                   # Feature engineering, encoding, soiling pipeline
+│   ├── features.py
 
-│   └── model_utils.py                # Training, evaluation helpers
+│   └── model_utils.py
 
 │
 
 ├── models/
 
-│   ├── final_model.pkl               # Best model (selected via comparison)
+│   ├── final_model.pkl
 
-│   ├── final_metrics.csv             # Performance summary
+│   ├── final_metrics.csv
 
 │   ├── scaler.pkl
 
@@ -84,7 +88,7 @@ Solarize-Karachi/
 
 ├── reports/
 
-│   ├── figures/                      # All generated charts
+│   ├── figures/
 
 │   ├── town_solar_ranking.csv
 
@@ -96,11 +100,24 @@ Solarize-Karachi/
 
 │
 
-├── app.py                            # Streamlit dashboard
+├── app.py
 
 ├── requirements.txt
 
 └── README.md
+
+**File descriptions:**
+
+- `data/raw/` — original dataset (not tracked in git)
+- `data/processed/` — cleaned train/val/test splits and feature matrices (X/y)
+- `notebooks/` — pipeline steps 1–6, run in order
+- `src/preprocessing.py` — temporal split and null handling
+- `src/features.py` — feature engineering, encoding, soiling pipeline
+- `src/model_utils.py` — training and evaluation helpers
+- `models/final_model.pkl` — best model selected via comparison (RF/XGBoost/LightGBM)
+- `models/final_metrics.csv` — performance summary
+- `reports/figures/` — all generated charts
+- `app.py` — Streamlit dashboard
 
 ---
 
