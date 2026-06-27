@@ -217,7 +217,7 @@ Opens at `http://localhost:8501`.
 
 ## ☁️ Deployment
 
-Live on **Streamlit Cloud**: [🚀 Live Demo](#)
+Live on **Streamlit Cloud**: [🚀 Live Demo](solarize-karachi-nvsconzuup6xodxsergiyf.streamlit.app)
 
 ### Deploy your own copy
 
