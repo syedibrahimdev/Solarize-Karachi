@@ -225,7 +225,7 @@ elif page == "🔮 Solar Energy Predictor":
         st.markdown("**Atmosphere**")
         humidity = st.slider("Humidity (%)", 0, 100, 60)
         cloudcover = st.slider("Cloud Cover (%)", 0, 100, 30)
-        visibility = st.slider("Visibility (km)", 0.0, 15.0, 8.0)
+        visibility = st.slider("Visibility (km)", 0.0, 10.2, 8.0)
         winddir = st.slider("Wind Direction (°)", 0, 360, 180)
         windspeedmean = st.slider("Wind Speed Mean (km/h)", 0.0, 40.0, 14.0)
         sealevelpressure = st.slider("Sea Level Pressure (hPa)", 990.0, 1030.0, 1012.0)
@@ -246,7 +246,8 @@ elif page == "🔮 Solar Energy Predictor":
         is_monsoon = 1 if season == 2 else 0
         temp_range = tempmax - tempmin
         is_rain = 1 if "Rain" in conditions else 0
-        dust_haze_index = (visibility / 15.0) * (1 - humidity / 100)
+        VISIBILITY_MAX = 10.2
+        dust_haze_index = (visibility / VISIBILITY_MAX) * (1 - humidity / 100)
         efficiency_factor = (1 - cloudcover / 100) * (1 - humidity / 100)
         town_encoded = town_map[town]
         conditions_encoded = CONDITIONS_MAP[conditions]
