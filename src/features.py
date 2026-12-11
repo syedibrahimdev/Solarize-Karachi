@@ -47,16 +47,22 @@ def add_datetime_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def add_custom_features(df: pd.DataFrame) -> pd.DataFrame:
+def add_custom_features(df: pd.DataFrame, visibility_max: float) -> pd.DataFrame:
     """
     Add domain-specific features:
     - dust_haze_index: proxy for atmospheric attenuation
     - efficiency_factor: clear + dry conditions = better output
     - temp_range: proxy for clear sky days
     - is_rain: binary from preciptype
+
+    visibility_max must come from the TRAIN split. Normalising each split by
+    its own max (train 10.2 km, val 6.6 km, test 6.1 km) scales the same
+    visibility to different index values in train and test.
     """
+    if visibility_max <= 0:
+        raise ValueError(f"visibility_max must be positive, got {visibility_max}")
     df = df.copy()
-    df['dust_haze_index']   = (df['visibility'] / df['visibility'].max()) * \
+    df['dust_haze_index']   = (df['visibility'] / visibility_max) * \
                                (1 - df['humidity'] / 100)
     df['efficiency_factor'] = (1 - df['cloudcover'] / 100) * \
                                (1 - df['humidity'] / 100)
@@ -131,8 +137,9 @@ def build_features(train: pd.DataFrame,
     # 2. Datetime features
     train, val, test = [add_datetime_features(df) for df in [train, val, test]]
 
-    # 3. Custom features
-    train, val, test = [add_custom_features(df) for df in [train, val, test]]
+    # 3. Custom features (normalisation constant fit on train only)
+    visibility_max = float(train['visibility'].max())
+    train, val, test = [add_custom_features(df, visibility_max) for df in [train, val, test]]
 
     # 4. Encode categoricals (fit on train only)
     train, val, test, town_map = encode_categoricals(train, val, test)
@@ -153,6 +160,7 @@ def build_features(train: pd.DataFrame,
         'town_map':          town_map,
         'town_month_median': town_month_median,
         'feature_cols':      X_train.columns.tolist(),
+        'visibility_max':    visibility_max,
     }
 
     return X_train, X_val, X_test, y_train, y_val, y_test, artifacts
