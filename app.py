@@ -246,6 +246,8 @@ elif page == "🔮 Solar Energy Predictor":
         is_monsoon = 1 if season == 2 else 0
         temp_range = tempmax - tempmin
         is_rain = 1 if "Rain" in conditions else 0
+        # Train-split visibility max (models/visibility_max.pkl). Must match the
+        # constant used in notebook 03, or dust_haze_index drifts from training.
         VISIBILITY_MAX = 10.2
         dust_haze_index = (visibility / VISIBILITY_MAX) * (1 - humidity / 100)
         efficiency_factor = (1 - cloudcover / 100) * (1 - humidity / 100)
